@@ -42,7 +42,7 @@ def validate_csv(filepath):
             warnings.append(f"Found {dup_count} duplicate rows")
 
         # Check for empty strings
-        for col in df.select_dtypes(include='object').columns:
+        for col in df.select_dtypes(include='str').columns:
             empty = (df[col].str.strip() == '').sum()
             if empty > 0:
                 warnings.append(f"Column '{col}' has {empty} empty strings")
